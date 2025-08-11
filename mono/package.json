@@ -1,0 +1,28 @@
+{
+  "name": "@lehcode/root",
+  "version": "1.0.0",
+  "description": "A mono-repository with multiple services using Lerna, Yarn and NX.",
+  "main": "index.js",
+  "author": "lehcode<53556648+lehcode@users.noreply.github.com>",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "npx lerna exec --scope={@lehcode/api,@lehcode/admin} -- yarn start",
+    "dev": "npx lerna exec --scope={@lehcode/api,@lehcode/admin} -- yarn dev",
+    "test": "npx lerna exec --scope={@lehcode/api,@lehcode/admin} -- yarn test",
+    "build": "npx lerna exec --scope={@lehcode/api,@lehcode/admin} -- yarn build",
+    "lint": "npx lerna exec --scope={@lehcode/api,@lehcode/admin} -- yarn lint"
+  },
+  "devDependencies": {
+    "@babel/runtime": "^7.23.8",
+    "@nrwl/workspace": "^18.0.3",
+    "@tsconfig/recommended": "^1.0.3",
+    "@types/node": "^20.11.17",
+    "lerna": "^8.0.2",
+    "typescript": "^5.3.3"
+  },
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ]
+}
